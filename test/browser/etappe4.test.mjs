@@ -55,7 +55,7 @@ test('Fahrplan: Kennzahlen, Halt benennen, Tageswechsel, ganze Strecke', async (
   await page.locator('.fp-name').nth(1).click();
   await page.fill('.d-eingabe', 'Hafenmauer');
   await page.click('#dialog button.haupt');
-  await page.waitForSelector('.fp-name:text("Hafenmauer")');
+  await page.waitForSelector('.fp-name:has-text("Hafenmauer")');
   assert.equal(await page.locator('.fp-name').nth(0).textContent(), 'Foto 1');
   await page.screenshot({ path: `${ERGEBNISSE}/e4-fahrplan.png` });
   assert.deepEqual(fehler, []);
