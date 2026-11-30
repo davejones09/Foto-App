@@ -393,6 +393,20 @@ export function loescheHalt(id) {
   });
 }
 
+// Tauscht die Plätze zweier Halte derselben Strecke. Nähte und Bilder bleiben, bis nachNaehen() sie neu rechnet.
+export function tauscheHalte(idA, idB) {
+  return tx(['halte'], 'readwrite', async (t) => {
+    const st = t.objectStore('halte');
+    const a = await anfrage(st.get(idA));
+    const b = await anfrage(st.get(idB));
+    if (!a || !b || a.streckeId !== b.streckeId) throw new Error('Fotos fehlen');
+    [a.index, b.index] = [b.index, a.index];
+    st.put(a);
+    st.put(b);
+    return [a.index, b.index];
+  });
+}
+
 // --- Serie: Rohbilder warten hier, bis sie als Halte gebaut sind (nur Metadaten) ---
 // { id, streckeId, serieId, reihe, roh: Verweis, rohB, rohH, zeit, aufnahme, name, plan }
 

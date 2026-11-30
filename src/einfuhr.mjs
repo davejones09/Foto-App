@@ -7,7 +7,9 @@ import { $, melde } from './ui.mjs';
 import { T, f } from './texte.mjs';
 import { leinwand, ctx2d, alsBlob, freigeben, verkleinere, raumVon, HALT_Q } from './bild.mjs';
 import { profilAusDatei, arbeitsraum, wirdUmgerechnet } from './farbe.mjs';
-import { sichereRoh } from './naehwerk.mjs';
+import { sichereRoh, nachNaehen } from './naehwerk.mjs';
+import { vorbereiten, rahmen } from './serienwerk.mjs';
+import * as db from './speicher.mjs';
 import { ROH_MAX } from './masse.mjs';
 import { protokolliere } from './diagnose.mjs';
 import { ladeEnde } from './laden.mjs';
@@ -126,6 +128,26 @@ export async function dekodiere(datei) {
 }
 
 export const raumName = (r) => (r === 'display-p3' ? 'Display P3' : 'sRGB');
+
+// Foto eines Projekts austauschen: neues Rohbild, Rahmen wie beim Einlesen (ganzes Foto), danach das
+// Foto selbst und sein Nachfolger neu genäht. Das alte Foto ist erst weg, wenn das neue gespeichert ist.
+export async function ersetzeHalt(halt, datei, { fortschritt } = {}) {
+  const c = await dekodiere(datei);
+  let proxy = null;
+  try {
+    const roh = await alsBlob(c, 'image/jpeg', HALT_Q);
+    proxy = vorbereiten(c).proxy;
+    const r = rahmen(proxy, c.width, c.height);
+    await db.aendereHalt(halt.id, {
+      rohB: c.width, rohH: c.height, farbraum: raumVon(c), profil: c.profil ?? null, breite: r.breite, transform: r.transform,
+      quelle: 'import', motiv: null, beschaedigt: null, pfad: null, wert: null, teile: null, nahtFarbraum: null, biegung: null,
+    }, { roh, bild: null, vorschau: null, naht: null, nahtVorschau: null });
+  } finally {
+    freigeben(proxy);
+    freigeben(c);
+  }
+  return nachNaehen(halt.streckeId, [halt.index, halt.index + 1], { fortschritt });
+}
 
 export async function importieren(datei) {
   const herkunft = Z.ansicht;

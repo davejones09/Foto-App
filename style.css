@@ -257,7 +257,7 @@ button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 /* Fotos des Projekts */
 .fp-kennzahlen { margin: 4px 20px 10px; font: 14px var(--mono); color: var(--text2); font-variant-numeric: tabular-nums; }
 .fp-tabelle { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 16px; }
-.fp-zeile { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--linie); min-height: 52px; font-size: 16px; padding: 0 4px; }
+.fp-zeile { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--linie); min-height: 52px; font-size: 16px; padding: 0 4px; }
 .fp-zeile.kopfz { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; min-height: 32px; font-weight: 600; color: var(--text3); }
 .fp-zeit, .fp-wert { font: 15px var(--mono); font-variant-numeric: tabular-nums; color: var(--text2); }
 .fp-wert { text-align: right; min-width: 3ch; color: var(--text); }
@@ -432,8 +432,9 @@ button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 .cl-vorschau[hidden] { display: none; }
 .cl-vorschau-bild { position: relative; width: min(50vw, 250px); aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; }
 #cl-vorschau { width: 100%; height: 100%; display: block; }
-.cl-vorschau-knopf { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .55); color: #fff; font-size: 0; }
-.cl-vorschau-knopf::before { content: ''; display: block; margin-left: 25px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
+.cl-vorschau-knopf { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; padding: 0; display: flex; align-items: center; justify-content: center; border-radius: 50%; border: 0; background: rgba(0, 0, 0, .55); color: #fff; font-size: 0; }
+/* Das Dreieck sitzt optisch mittig: Sein Schwerpunkt liegt ein Drittel von links, darum 3 px nach rechts. */
+.cl-vorschau-knopf::before { content: ''; display: block; margin-left: 6px; border-style: solid; border-width: 12px 0 12px 20px; border-color: transparent transparent transparent #fff; }
 .cl-vorschau-knopf[hidden] { display: none; }
 .cl-zeitleiste { width: min(50vw, 250px); height: 28px; display: flex; align-items: center; touch-action: none; cursor: pointer; background: linear-gradient(rgba(255,255,255,.18), rgba(255,255,255,.18)) center / 100% 4px no-repeat; }
 .cl-zeit-stand { height: 4px; width: 0; background: var(--akzent, #FFD400); border-radius: 2px; }
@@ -573,3 +574,10 @@ button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 .ak-zu { justify-self: start; }
 .ak-ausloeser { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; background: #e5484d; padding: 0; transition: border-radius .15s, transform .15s; }
 .ak-laeuft .ak-ausloeser { border-radius: 22px; transform: scale(.82); }
+.cl-fotogrund { margin-top: 8px; }
+
+.fp-name { display: flex; align-items: center; gap: 10px; }
+.fp-name span { overflow: hidden; text-overflow: ellipsis; }
+.fp-bild { width: 34px; height: 42px; object-fit: cover; border-radius: 4px; background: var(--flaeche2); flex: none; }
+.fp-bild:not([src]) { visibility: hidden; }
+.fp-aendern { justify-self: end; border: 1px solid var(--linie); background: var(--flaeche2); border-radius: 10px; padding: 0 12px; min-height: 40px; font-size: 14px; }
