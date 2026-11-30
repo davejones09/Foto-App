@@ -235,6 +235,31 @@ export async function neuNaehen(streckeId, { fortschritt } = {}) {
   return { gescheitert };
 }
 
+// Nach Ersetzen, Entfernen oder Verschieben: die betroffenen Halte (Indizes) der Reihe nach neu nähen.
+// Ein Halt mit Rohbild wird ganz neu gerechnet (das Foto bleibt das Original), sonst nur seine Naht.
+// Der erste Halt hat nie eine Naht. Scheitert einer, geht es weiter; ausbessern() holt ihn später nach.
+export async function nachNaehen(streckeId, indizes, { fortschritt } = {}) {
+  const ziel = [...new Set(indizes)].filter((i) => i >= 0).sort((a, b) => a - b);
+  let gescheitert = 0;
+  for (let k = 0; k < ziel.length; k++) {
+    const h = (await db.halte(streckeId)).find((x) => x.index === ziel[k]);
+    if (!h) continue;
+    try {
+      if (h.roh) await fertigstellenMitWiederholung(h.id, { neu: true });
+      else if (h.index === 0) await db.aendereHalt(h.id, { pfad: null, wert: null, teile: null, nahtFarbraum: null, biegung: null }, { naht: null, nahtVorschau: null });
+      else {
+        const { halt, vor } = await ausDb(h.id);
+        if (halt.bild && vor?.bild) await ausBildNachrechnen(halt, vor, { nahtNeu: true });
+      }
+    } catch (err) {
+      gescheitert++;
+      protokolliere('nachnaehen', err);
+    }
+    fortschritt?.((k + 1) / ziel.length);
+  }
+  return { gescheitert };
+}
+
 // Halte mit Rohbild, aber ohne fertiges Bild, werden der Reihe nach nachgerechnet.
 // Scheitert einer, bricht es ab: Alle späteren hängen von ihm ab.
 export async function offeneFertigstellen(streckeId, { versuche = 2 } = {}) {

@@ -257,7 +257,7 @@ button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 /* Fotos des Projekts */
 .fp-kennzahlen { margin: 4px 20px 10px; font: 14px var(--mono); color: var(--text2); font-variant-numeric: tabular-nums; }
 .fp-tabelle { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; padding: 0 16px 16px; }
-.fp-zeile { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--linie); min-height: 52px; font-size: 16px; padding: 0 4px; }
+.fp-zeile { display: grid; grid-template-columns: 4.2em minmax(0, 1fr) auto auto; gap: 10px; align-items: center; border-bottom: 1px solid var(--linie); min-height: 52px; font-size: 16px; padding: 0 4px; }
 .fp-zeile.kopfz { font-size: 12px; text-transform: uppercase; letter-spacing: .07em; min-height: 32px; font-weight: 600; color: var(--text3); }
 .fp-zeit, .fp-wert { font: 15px var(--mono); font-variant-numeric: tabular-nums; color: var(--text2); }
 .fp-wert { text-align: right; min-width: 3ch; color: var(--text); }
@@ -575,3 +575,9 @@ button:focus-visible { outline: 2px solid var(--akzent); outline-offset: 2px; }
 .ak-ausloeser { width: 76px; height: 76px; border-radius: 50%; border: 4px solid #fff; background: #e5484d; padding: 0; transition: border-radius .15s, transform .15s; }
 .ak-laeuft .ak-ausloeser { border-radius: 22px; transform: scale(.82); }
 .cl-fotogrund { margin-top: 8px; }
+
+.fp-name { display: flex; align-items: center; gap: 10px; }
+.fp-name span { overflow: hidden; text-overflow: ellipsis; }
+.fp-bild { width: 34px; height: 42px; object-fit: cover; border-radius: 4px; background: var(--flaeche2); flex: none; }
+.fp-bild:not([src]) { visibility: hidden; }
+.fp-aendern { justify-self: end; border: 1px solid var(--linie); background: var(--flaeche2); border-radius: 10px; padding: 0 12px; min-height: 40px; font-size: 14px; }

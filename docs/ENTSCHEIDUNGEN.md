@@ -195,3 +195,9 @@ Abweichungen vom Konzept und Festlegungen, die das Konzept offen ließ. Neueste 
   - **Auch im Reel des Fotoprojekts:** Stile Sanft, Schwung, Zoom und alle Vorlagen zeigen Fotos auf Wunsch ganz. Gezeigt wird das Originalfoto des Halts, nicht die Überlappung. Band und Naht bleiben formatfüllend, weil dort die Übergänge an den echten Nähten hängen. Die Wahl gilt für alle Projekte und liegt in `localStorage` (`nahtlos-reel-fotos`).
 
 - **0.25.2 Safari und Ausschnitte.** Safari zeichnet bei `drawImage` mit Quellausschnitt gar nichts, sobald der Ausschnitt auch nur um einen Rundungsfehler über das Bild hinausragt. Chrome schneidet einfach ab, deshalb fiel es in den Tests nicht auf. In der Collage blieben so einzelne Felder weiß, je nach Vorlage und Bildschirmbreite. Alle Zeichenstellen mit Ausschnitt laufen jetzt über `zeichneTeil` (bild.mjs), das den Ausschnitt ins Bild klemmt. Ein Browsertest stellt das strenge Verhalten von Safari nach. Dazu fängt der Import ein leer dekodiertes Bild ab und versucht es über das Bild-Element erneut.
+- **Fotos im Projekt ändern (nächstes Update).** Bisher ging nach dem Bau nur noch Umbenennen und das Löschen beschädigter Fotos, wer ein Foto tauschen wollte, musste neu anfangen. Jetzt hat die Fotoliste je Foto „Ändern“:
+  - **Ersetzen:** Das neue Foto wird eingelesen wie bei der Serie (ganzes Foto, eigene Breite, nur außerhalb 0,7 bis 2:1 ums Motiv beschnitten). Name und Zeit bleiben. Das alte Rohbild wird erst ersetzt, wenn das neue gespeichert ist, in derselben Transaktion.
+  - **Verschieben:** tauscht mit dem Nachbarn (`tauscheHalte`, eine Transaktion).
+  - **Entfernen:** nach Rückfrage, wie das Löschen beschädigter Fotos.
+  - Danach rechnet `nachNaehen` nur die betroffenen Halte neu: das Foto selbst und seinen Nachfolger (beim Verschieben drei). Fotos bleiben dabei das unveränderte Original, nur die Übergänge werden neu gerechnet. Scheitert einer, holt `ausbessern` ihn beim nächsten Start nach.
+

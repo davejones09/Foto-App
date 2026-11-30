@@ -45,6 +45,8 @@ Die Nummern entsprechen der gemeinsamen Ideenliste.
 - Dieselbe Wahl im Reel des Fotoprojekts (Stile und Vorlagen). Beim Band und bei der Naht nicht, die leben von vollen Bildern.
 - Bis zu 100 Clips und Fotos statt 30. Passen bei „Ganze Clips“ nicht alle in 90 s, stehen die Fotos kürzer (bis 0,8 s), statt hinten wegzufallen.
 
+- Fotos im Projekt nachträglich ändern: In der Fotoliste hat jedes Foto „Ändern“ mit Ersetzen, einen Platz nach vorn oder hinten und Entfernen. Neu gerechnet werden nur die Übergänge, die sich dadurch ändern.
+
 Bugfixes:
 - Abspielknopf der Clip-Vorschau: Das Dreieck saß auf dem iPhone deutlich rechts von der Mitte (fester Abstand plus Innenabstand des Knopfs in Safari). Jetzt mittig ausgerichtet, nur optisch leicht versetzt.
 
