@@ -201,3 +201,4 @@ Abweichungen vom Konzept und Festlegungen, die das Konzept offen ließ. Neueste 
   - **Entfernen:** nach Rückfrage, wie das Löschen beschädigter Fotos.
   - Danach rechnet `nachNaehen` nur die betroffenen Halte neu: das Foto selbst und seinen Nachfolger (beim Verschieben drei). Fotos bleiben dabei das unveränderte Original, nur die Übergänge werden neu gerechnet. Scheitert einer, holt `ausbessern` ihn beim nächsten Start nach.
 
+- **0.26.1 Neue Startanimation.** Davids neues Intro (5 s, quer, mit Ton) ist für das Hochformat aufbereitet: das Querbild mittig und etwas größer, darüber und darunter setzt sich der Hintergrund aus den Randzeilen des Videos fort, zur Kante hin dunkler. Ohne Ton, weil Startvideos auf dem iPhone nur stumm automatisch laufen und der Startsound zurückgestellt ist. Das ist kein Bugfix, aber nur ein Austausch einer Datei, deshalb als kleines Update.

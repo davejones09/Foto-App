@@ -1,6 +1,6 @@
 // Startvideo beim Kaltstart. Es darf den Start nie blockieren: Die App lädt darunter weiter,
 // Antippen überspringt es, und ohne Wiedergabe (z. B. Stromsparmodus) ist es sofort weg.
-const LAENGE_MS = 4500;
+const LAENGE_MS = 5000;
 const WARTEN_MS = 1200;
 
 export function startVideo({ erzwingen = false } = {}) {
