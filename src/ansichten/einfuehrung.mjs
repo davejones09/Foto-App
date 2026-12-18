@@ -27,7 +27,6 @@ const AKZENT = '#8fb1ff';
 const HELL = '#ececee';
 const MATT = '#a3a6ab';
 const LINIE = '#2e3033';
-const GRUND = '#111213';
 const MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 const SANS = '-apple-system, BlinkMacSystemFont, system-ui, sans-serif';
 
@@ -525,8 +524,7 @@ function malen(jetzt) {
   const { cw, ch, dpr } = groesse();
   const ctx = canvas.getContext('2d');
   ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.fillStyle = GRUND;
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.imageSmoothingQuality = 'high';
   const b = BILDER[seite];
