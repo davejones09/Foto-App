@@ -39,7 +39,7 @@ Die Nummern entsprechen der gemeinsamen Ideenliste.
 - 20 Fahrzeug-Übergang: Die App sucht im Clip das Bild, in dem das Fahrzeug am meisten bedeckt, schneidet dort, und das Fahrzeug fährt über der nächsten Szene weiter
 - 13 Nahtlos weiterfilmen: Das letzte Bild liegt halb durchsichtig im Sucher, eine Zahl zeigt, wie gut der neue Clip ansetzt
 
-## Nächstes Update
+## 0.26 Fotos im Griff (fertig)
 
 - Fotos im Reel aus Clips einmal für alle festlegen: Automatisch (Hochformat füllt, Quer und Quadrat bleiben ganz), Ganz zeigen, Ausfüllen. Hintergrund beim ganzen Foto: unscharf, schwarz oder weiß. Von Hand angepasste Fotos bleiben, wie sie sind.
 - Dieselbe Wahl im Reel des Fotoprojekts (Stile und Vorlagen). Beim Band und bei der Naht nicht, die leben von vollen Bildern.
@@ -49,6 +49,10 @@ Die Nummern entsprechen der gemeinsamen Ideenliste.
 
 Bugfixes:
 - Abspielknopf der Clip-Vorschau: Das Dreieck saß auf dem iPhone deutlich rechts von der Mitte (fester Abstand plus Innenabstand des Knopfs in Safari). Jetzt mittig ausgerichtet, nur optisch leicht versetzt.
+
+## 0.27 Farbe (in Arbeit)
+
+- Hauptmenü in den Farben des Logos: Abendblau, Naht-Licht und Abendrot. Leuchten hinter dem Kopf, Logo neben dem Namen, jede Karte mit eigener Farbwelt, Bilder der Karten zeigen echte Abendszenen statt grauer Flächen.
 
 ## Für alles gilt
 
