@@ -53,6 +53,7 @@ Bugfixes:
 ## 0.27 Farbe (in Arbeit)
 
 - Hauptmenü in den Farben des Logos: Abendblau, Naht-Licht und Abendrot. heller Verlauf von Abendblau oben nach Abendrot unten, Karten aus getöntem Glas, Logo neben dem Namen, jede Karte mit eigener Farbwelt, Bilder der Karten zeigen echte Abendszenen statt grauer Flächen.
+- Die ganze App hell und farbig im selben Stil: Verlauf als Hintergrund in jeder Ansicht, Flächen aus getöntem Glas, helle Schrift, Dialoge im Abendverlauf, Hauptknöpfe in warmem Weiß. Die Einführung zeigt ihre Bilder auf dem Verlauf.
 
 ## Für alles gilt
 
