@@ -52,7 +52,7 @@ Bugfixes:
 
 ## 0.27 Farbe (in Arbeit)
 
-- Hauptmenü in den Farben des Logos: Abendblau, Naht-Licht und Abendrot. Leuchten hinter dem Kopf, Logo neben dem Namen, jede Karte mit eigener Farbwelt, Bilder der Karten zeigen echte Abendszenen statt grauer Flächen.
+- Hauptmenü in den Farben des Logos: Abendblau, Naht-Licht und Abendrot. heller Verlauf von Abendblau oben nach Abendrot unten, Karten aus getöntem Glas, Logo neben dem Namen, jede Karte mit eigener Farbwelt, Bilder der Karten zeigen echte Abendszenen statt grauer Flächen.
 
 ## Für alles gilt
 
